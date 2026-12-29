@@ -4,7 +4,7 @@
 import { availableIcons } from '../data';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { FaHome, FaPlayCircle, FaRedo, FaUser, FaSave, } from 'react-icons/fa';
+import { FaHome, FaPlayCircle, FaRedo, FaUser } from 'react-icons/fa';
 import { GiRock, GiPaper, GiScissors } from 'react-icons/gi';
 import { getComputerChoice, playRound } from '../utils/gameLogic';
 import IconSelector from '../components/IconSelector';

@@ -27,7 +27,7 @@ export interface PropsResultGame {
     vittorie: number;
     pareggi: number;
     sconfitte: number;
-    selectedIcon: any;
+    selectedIcon: IconData;
     userName: string;
     numRound: number | null; 
 }
