@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="flex w-full flex-col items-center bg-ink/75 px-4 py-3 text-center text-white">
+    <footer className="flex w-full flex-col items-center bg-ink/75 px-4 pb-2 pt-1 text-center text-white">
       <div className="flex flex-wrap items-center justify-center gap-x-4">
         <a href="https://davide-martinico-portfolio.netlify.app/" className={linkClassName}>
           <FaBriefcase size={18} /> Portfolio

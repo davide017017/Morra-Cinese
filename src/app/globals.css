@@ -13,16 +13,21 @@ body {
 
 @layer components {
   .page {
-    @apply flex w-full flex-1 flex-col items-center px-3 py-5 sm:px-6 sm:py-8;
+    @apply flex w-full flex-1 flex-col items-center px-3 sm:px-6;
+    padding-block: clamp(8px, 2svh, 32px);
   }
 
   .page-title {
-    @apply mb-5 text-center font-title text-5xl font-black text-white sm:mb-7 sm:text-7xl;
+    @apply text-center font-title font-black text-white;
+    margin-bottom: clamp(8px, 2svh, 28px);
+    font-size: clamp(2rem, min(13vw, 7svh), 4.5rem);
+    line-height: 1.1;
     text-shadow: 0 2px 0 #2b1118, 0 0 14px rgb(43 17 24 / 0.6);
   }
 
   .panel {
-    @apply w-full max-w-[820px] rounded border-[3px] border-ink bg-paper p-3 text-ink sm:border-4 sm:p-8;
+    @apply w-full max-w-[820px] rounded border-[3px] border-ink bg-paper px-3 text-ink sm:border-4 sm:px-8;
+    padding-block: clamp(10px, 2svh, 32px);
   }
 
   .focus-ring {
@@ -55,11 +60,38 @@ body {
   }
 
   .btn-quiet {
-    @apply min-h-[44px] border-ink/50 bg-transparent px-3 text-sm font-semibold;
+    @apply min-h-[44px] gap-1 border-ink/50 bg-transparent px-1.5 text-sm font-semibold sm:gap-2 sm:px-3;
   }
 
   .btn-quiet:hover {
     @apply bg-cream;
+  }
+
+  .stack {
+    @apply flex flex-col;
+    gap: clamp(8px, 1.6svh, 24px);
+  }
+
+  /* Due righe da quattro: la larghezza segue l'altezza lasciata libera dal resto della pagina. */
+  .character-grid {
+    @apply grid w-full grid-cols-4 gap-2 sm:gap-2.5;
+    max-width: max(17.5rem, calc(200svh - 870px));
+  }
+
+  .portrait {
+    @apply relative aspect-square w-full overflow-hidden rounded border-2 border-ink;
+    max-width: clamp(72px, calc(100svh - 520px), 150px);
+  }
+
+  /* Altezza minima uguale prima e dopo la prima mossa, così i pulsanti sotto non si spostano. */
+  .round-box {
+    --move-icon: clamp(3.5rem, 11svh, 6rem);
+    @apply flex flex-col items-center justify-center rounded border-2 border-ink p-1 text-center;
+    min-height: calc(var(--move-icon) + 4.75rem);
+  }
+
+  .move-icon {
+    font-size: var(--move-icon);
   }
 }
 

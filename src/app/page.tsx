@@ -7,10 +7,10 @@ import { availableIcons } from './data';
 const Menu: React.FC = () => (
     <>
         <main className="page">
-            <h1 className="page-title sm:mt-6">Morra Cinese</h1>
-            <div className="panel">
+            <h1 className="page-title">Morra Cinese</h1>
+            <div className="panel stack">
                 <p className="text-center font-title text-2xl font-bold sm:text-3xl">Carta, Pietra, Forbici</p>
-                <div className="my-5 grid grid-cols-4 gap-2 sm:my-7 sm:gap-4">
+                <div className="grid grid-cols-4 gap-2 sm:gap-4">
                     {availableIcons.slice(0, 4).map((icon) => (
                         <div key={icon.id} className="relative aspect-square overflow-hidden rounded border-2 border-ink">
                             <Image src={icon.src} alt="" fill priority className="object-cover" sizes="(min-width: 820px) 180px, 25vw" />

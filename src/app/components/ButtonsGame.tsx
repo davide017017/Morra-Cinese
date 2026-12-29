@@ -19,9 +19,9 @@ const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice, disabled, firstB
                 title={label}
                 onClick={() => handleChoice(choice)}
                 disabled={disabled}
-                className="btn btn-primary min-h-[80px] flex-col gap-1 px-1 sm:min-h-[96px] sm:flex-row sm:gap-3 sm:text-xl"
+                className="btn btn-primary min-h-[64px] flex-col gap-0 px-1 py-1 sm:flex-row sm:gap-3 sm:text-xl"
             >
-                <Icon className="text-4xl sm:text-5xl" />
+                <Icon className="text-4xl" />
                 {label}
             </button>
         ))}

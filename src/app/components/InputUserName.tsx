@@ -8,12 +8,13 @@ const InputUserName: React.FC<PropsInputUserName> = ({ value, showError, onNameC
 
     return (
         <div className="flex w-full flex-col items-center">
-            <h2 className="mb-3 text-center font-title text-xl font-black sm:text-3xl">
-                Benvenuto, avventuriero!<br />
+            <h2 className="mb-1.5 text-center font-title text-xl font-black leading-tight sm:text-2xl">
+                Benvenuto, avventuriero!{' '}
+                <br className="sm:hidden" />
                 Scegli il tuo fato!
             </h2>
             <div className="w-full max-w-sm">
-                <label htmlFor="userName" className="mb-1 block text-center font-semibold">
+                <label htmlFor="userName" className="mb-0.5 block text-center font-semibold">
                     Il tuo nome
                 </label>
                 <div className="relative">
@@ -23,7 +24,7 @@ const InputUserName: React.FC<PropsInputUserName> = ({ value, showError, onNameC
                         autoComplete="nickname"
                         maxLength={MAX_NAME_LENGTH}
                         placeholder="Inserisci il tuo nome"
-                        className={`min-h-[48px] w-full rounded border-2 bg-white px-9 py-2 text-center placeholder-gray-600 focus:outline-none focus:ring-2
+                        className={`min-h-[44px] w-full rounded border-2 bg-white px-9 py-2 text-center placeholder-gray-600 focus:outline-none focus:ring-2
                                     ${hasError ? 'border-crimson focus:ring-crimson' : 'border-ink focus:ring-blue-700'}`}
                         value={value}
                         onChange={(event) => onNameChange(event.target.value)}

@@ -140,7 +140,7 @@ const Gioca: React.FC = () => {
 
     return (
         <main className="page">
-            <h1 className={`page-title ${inGame ? 'mb-3 text-4xl sm:mb-5 sm:text-5xl' : ''}`}>Morra Cinese</h1>
+            <h1 className="page-title">Morra Cinese</h1>
 
             {isEndMessageOpen && (
                 <EndGameMessage
@@ -153,12 +153,12 @@ const Gioca: React.FC = () => {
             )}
 
             {!inGame ? (
-                <form onSubmit={handleStart} noValidate className="panel flex flex-col items-center gap-5 sm:gap-6">
+                <form onSubmit={handleStart} noValidate className="panel stack items-center">
                     <InputUserName value={userName} showError={showNameError} onNameChange={setUserName} />
                     <IconSelector icons={availableIcons} selectedIcon={selectedIcon} onIconSelect={setSelectedIcon} />
                     <NumberRoundSelector value={numRound} onSelect={setNumRound} />
-                    <div className="flex w-full max-w-sm flex-col gap-3">
-                        <button type="submit" className="btn btn-primary min-h-[60px] text-xl">
+                    <div className="grid w-full max-w-lg gap-2 sm:grid-cols-[2fr_1fr] sm:gap-3">
+                        <button type="submit" className="btn btn-primary min-h-[52px] text-xl">
                             Inizia partita
                         </button>
                         <Link href="/" className="btn btn-secondary">
@@ -167,7 +167,7 @@ const Gioca: React.FC = () => {
                     </div>
                 </form>
             ) : (
-                <div className="panel flex flex-col gap-3 sm:gap-5">
+                <div className="panel stack">
                     <ResultGame
                         playerScore={playerScore}
                         computerScore={computerScore}
@@ -180,7 +180,7 @@ const Gioca: React.FC = () => {
                         <ResultRound playerChoice={playerChoice} computerChoice={computerChoice} roundResult={roundResult} />
                     </div>
                     <ButtonsGame handleChoice={handleChoice} disabled={matchOver} firstButtonRef={firstMoveRef} />
-                    <div className="flex flex-wrap justify-center gap-2">
+                    <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                         <button type="button" onClick={() => setConfirmationType('character')} className="btn btn-quiet">
                             <FaUser /> Personaggio
                         </button>
