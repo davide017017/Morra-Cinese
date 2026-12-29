@@ -68,7 +68,7 @@ const ScorePage: React.FC = () => {
                 </table>
             )}
 
-            <Link href="/" className="mt-8 px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg">
+            <Link href="/" className="mt-8 px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
                 Menu principale
             </Link>
         </main>

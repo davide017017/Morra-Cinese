@@ -2,23 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #c27754b6;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #d1a683;
-    --foreground: #000000;
-  }
-}
-
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  color: black;
+  color: #000000;
+  background: #fef3c7;
 }
 
 @keyframes pulse {
@@ -47,5 +33,12 @@ body {
 }
 
 .animate-rotate {
-  animation: rotate 1s linear infinite; /* linear per una rotazione uniforme */
+  animation: rotate 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-rotate {
+    animation: none;
+  }
 }

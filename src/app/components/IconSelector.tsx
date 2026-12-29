@@ -1,26 +1,26 @@
-// app/components/IconSelector.tsx
-
+import React from 'react';
 import Image from 'next/image';
 import { PropsIconSelector } from '../types/types';
 
-const IconSelector: React.FC<PropsIconSelector> = ({ icons, selectedIcon, onIconSelect }) => {
-    return (
-        <div className="flex flex-wrap justify-center gap-4 p-8">
-            {icons.map((icon) => (
-                <div
+const IconSelector: React.FC<PropsIconSelector> = ({ icons, selectedIcon, onIconSelect }) => (
+    <div role="group" aria-label="Scegli il personaggio" className="grid grid-cols-4 gap-4 sm:gap-6 my-5 px-2">
+        {icons.map((icon) => {
+            const isSelected = selectedIcon.id === icon.id;
+            return (
+                <button
                     key={icon.id}
-                    className={`m-2 rounded-full transition duration-300 ease-in-out cursor-pointer
-                                    w-20 h-20 sm:w-32 sm:h-32 md:w-28 md:h-28 lg:w-32 lg:h-32 relative  
-                                    ${selectedIcon.id === icon.id ? "ring-8 ring-green-400 shadow-[0_0_40px_10px_rgba(0,255,0,0.5)] scale-110 " : ""}`}
+                    type="button"
+                    aria-pressed={isSelected}
                     onClick={() => onIconSelect(icon)}
+                    className={`relative h-16 w-16 sm:h-24 sm:w-24 rounded-full overflow-hidden transition duration-300 ease-in-out
+                                focus:outline-none focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-blue-700
+                                ${isSelected ? 'ring-4 sm:ring-8 ring-green-400 shadow-[0_0_40px_10px_rgba(0,255,0,0.5)] scale-110' : ''}`}
                 >
-                    <div className="rounded-full overflow-hidden w-full h-full relative">
-                        <Image src={icon.src} alt={icon.alt} fill style={{ objectFit: 'cover' }} sizes="100vw" />
-                    </div>
-                </div>
-            ))}
-        </div>
-    );
-};
+                    <Image src={icon.src} alt={icon.alt} fill className="object-cover" sizes="96px" />
+                </button>
+            );
+        })}
+    </div>
+);
 
 export default IconSelector;

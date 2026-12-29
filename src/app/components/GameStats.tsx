@@ -13,7 +13,7 @@ const GameStats: React.FC<PropsGameStats> = ({ vittorie, pareggi, sconfitte }) =
 
     return (
         <div className="bg-gradient-to-t from-yellow-400 to-yellow-100 p-4 rounded-lg shadow-md mt-2">
-            <h3 className="text-lg font-semibold mb-2">Statistiche Partita:</h3>
+            <h2 className="text-lg font-semibold mb-2">Statistiche partita:</h2>
             <div className="grid grid-cols-3 gap-4">
                 <div>
                     <p className="font-medium">Vittorie:</p>

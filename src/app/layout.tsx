@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Geist } from 'next/font/google';
 import './globals.css';
 
 const geistSans = Geist({
@@ -7,28 +7,44 @@ const geistSans = Geist({
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+const title = 'Morra Cinese';
+const description = 'Gioca a carta, pietra e forbici contro il computer: scegli il personaggio e vinci la partita.';
 
 export const metadata: Metadata = {
-  title: 'Morra Cinese', 
-  description: 'Gioca a Morra Cinese online contro il computer!', 
-  openGraph: { 
-    title: 'Morra Cinese',
-    description: 'Gioca a Morra Cinese online contro il computer!',
-    url: 'https://morra-cinese-davide017017.netlify.app/://iltuosito.com', 
+  metadataBase: new URL('https://morra-cinese-davide017017.netlify.app'),
+  title,
+  description,
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/icons/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icons/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+    ],
+    apple: { url: '/icons/apple-touch-icon.png', sizes: '180x180' },
+  },
+  openGraph: {
+    title,
+    description,
+    url: '/',
+    siteName: title,
+    locale: 'it_IT',
     type: 'website',
     images: [
       {
-        url: 'public/imageSite',
+        url: '/anteprima-social.jpg',
         width: 1200,
         height: 630,
-        alt: 'Screenshot del gioco Morra Cinese',
+        alt: 'Morra Cinese: quattro personaggi del gioco sotto il titolo',
       },
     ],
   },
+  twitter: {
+    card: 'summary_large_image',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#fef3c7',
 };
 
 export default function RootLayout({
@@ -37,19 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it"> 
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" /> 
-        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="it">
+      <body className={`${geistSans.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

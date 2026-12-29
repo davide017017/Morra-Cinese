@@ -19,7 +19,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
             <div className={`flex flex-col items-center mb-1 p-2 bg-gray-200 rounded-lg shadow-md
                             ${playerScore > computerScore ? 'bg-gradient-to-r from-green-300 to-green-50'
                                 : playerScore < computerScore ? 'bg-gradient-to-l from-red-300 to-red-50'
-                                : playerScore === computerScore ? 'bg-gradient-to-t from-gray-500 to-gray-200 '
+                                : playerScore === computerScore ? 'bg-gradient-to-t from-gray-300 to-gray-100'
                                 : 'bg-gray-100'}`}>
                 <h2 className="text-lg font-semibold text-gray-800">
                     {numRound === null ? 'Partita senza limite' : `Vince chi arriva a ${numRound}`}
@@ -32,18 +32,18 @@ const ResultGame: React.FC<PropsResultGame> = ({
                                     <Image src={selectedIcon.src} alt={selectedIcon.alt} width={100} height={100} />
                                 </div>
                                 <div className={`capitalize max-w-[100px] break-words font-bold p-1 text-sm transition-transform duration-300 ease-in-out transform
-                                                ${playerScore > computerScore ? 'text-green-500 scale-125 text-4xl underline' : 'text-black'}`}>
+                                                ${playerScore > computerScore ? 'text-green-900 scale-125 text-4xl underline' : 'text-black'}`}>
                                     {userName}
                                 </div>
                             </div>
 
                             <p className={`font-bold text-lg p-1 mr-2 transition-transform duration-300 ease-in-out transform
-                                        ${playerScore > computerScore ? 'text-green-500 scale-125 text-4xl underline p-2' : 'text-gray-600'}`}>
+                                        ${playerScore > computerScore ? 'text-green-900 scale-125 text-4xl underline p-2' : 'text-gray-900'}`}>
                                 {playerScore}
                             </p>
                             <span className="text-4xl font-bold text-gray-700">:</span>
                             <p className={`font-bold text-lg ml-2 p-1 transition-transform duration-300 ease-in-out transform
-                                ${computerScore > playerScore ? 'text-red-500 scale-125 text-4xl underline p-2' : 'text-gray-600'}`}>
+                                ${computerScore > playerScore ? 'text-red-900 scale-125 text-4xl underline p-2' : 'text-gray-900'}`}>
                                 {computerScore}
                             </p>
                             <div className="ml-2 flex flex-col items-center">
@@ -51,7 +51,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
                                     <Image src={CPU_icon} alt="Computer" width={100} height={100} />
                                 </div>
                                 <div className={`font-bold p-1 text-sm transition-transform duration-300 ease-in-out transform
-                                    ${computerScore > playerScore ? 'text-red-500 scale-125 text-4xl underline p-2' : 'text-black'}`}>
+                                    ${computerScore > playerScore ? 'text-red-900 scale-125 text-4xl underline p-2' : 'text-black'}`}>
                                         <p>
                                             Computer
                                         </p>

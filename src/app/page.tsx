@@ -21,9 +21,9 @@ const Menu: React.FC = () => {
                 <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 w-full md:w-auto">
                     <Link
                         href="/gioca"
-                        className="px-10 py-5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 shadow-[0_10px_20px_rgba(0,0,0,0.9)]
-                        text-white font-bold rounded-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 
-                        hover:shadow-lg flex items-center justify-center" 
+                        className="px-10 py-5 bg-amber-500 hover:bg-amber-400 shadow-[0_10px_20px_rgba(0,0,0,0.9)]
+                        text-gray-900 font-bold rounded-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95
+                        hover:shadow-lg flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700" 
                     >
                         Gioca
                     </Link>
@@ -31,7 +31,7 @@ const Menu: React.FC = () => {
                         href="/score"
                         className="px-10 py-5 bg-green-700 hover:bg-green-800 active:bg-green-900 shadow-[0_10px_20px_rgba(0,0,0,0.9)]
                         text-white font-bold rounded-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95
-                        hover:shadow-lg flex items-center justify-center"
+                        hover:shadow-lg flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                     >
                         Classifica
                     </Link>

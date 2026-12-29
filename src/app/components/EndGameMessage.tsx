@@ -1,48 +1,34 @@
-// app/components/EndGameMessage.tsx
-
 import React from 'react';
 import { FaTrophy, FaSkull } from 'react-icons/fa';
 import { PropsEndGameMessage } from '../types/types';
+import Modal from './Modal';
 
-const EndGameMessage: React.FC<PropsEndGameMessage> = ({ message, isWin, onReset, onReturnToMenu }) => {
-    if (!message) {
-        return null;
-    }
+const buttonClassName =
+    'text-white font-bold py-3 px-5 rounded-lg text-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black';
 
-    const icon = isWin ? (
-        <FaTrophy className="text-6xl text-yellow-600 animate-pulse mb-6" />
-    ) : (
-        <FaSkull className="text-6xl text-gray-700 animate-rotate mb-6" />
-    );
-
-    const bgColor = isWin
-        ? 'bg-gradient-to-r from-green-200 to-green-400'
-        : 'bg-gradient-to-r from-red-200 to-red-400';
-
-    return (
-        <div className="fixed top-0 left-0 w-full h-full bg-black/50 backdrop-blur-md flex justify-center items-center z-50">
-            <div className={`bg-white p-12 rounded-lg text-center shadow-2xl border-4 border-black ${bgColor} flex flex-col items-center`}>
-                {icon}
-                <p className={`text-3xl font-bold mb-6 ${isWin ? 'text-green-700' : 'text-red-700'}`}>
-                    {message}
-                </p>
-                <div className="flex gap-4"> 
-                    <button
-                        className="bg-blue-600 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg text-xl"
-                        onClick={onReset}
-                    >
-                        Rigioca
-                    </button>
-                    <button
-                        className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg text-xl"
-                        onClick={onReturnToMenu}
-                    >
-                        Torna al Menu
-                    </button>
-                </div>
-            </div>
+const EndGameMessage: React.FC<PropsEndGameMessage> = ({ message, isWin, onReset, onReturnToMenu, onClose }) => (
+    <Modal
+        labelledBy="end-game-title"
+        onClose={onClose}
+        className={`p-6 sm:p-10 rounded-lg border-4 border-black bg-gradient-to-r ${isWin ? 'from-green-200 to-green-400' : 'from-red-100 to-red-300'}`}
+    >
+        {isWin ? (
+            <FaTrophy className="text-6xl text-yellow-700 animate-pulse mb-6" />
+        ) : (
+            <FaSkull className="text-6xl text-gray-700 animate-rotate mb-6" />
+        )}
+        <h2 id="end-game-title" className={`text-3xl font-bold mb-6 ${isWin ? 'text-green-950' : 'text-red-900'}`}>
+            {message}
+        </h2>
+        <div className="flex gap-4">
+            <button type="button" className={`bg-blue-700 hover:bg-blue-800 ${buttonClassName}`} onClick={onReset}>
+                Rigioca
+            </button>
+            <button type="button" className={`bg-gray-600 hover:bg-gray-700 ${buttonClassName}`} onClick={onReturnToMenu}>
+                Torna al menu
+            </button>
         </div>
-    );
-};
+    </Modal>
+);
 
 export default EndGameMessage;

@@ -1,18 +1,22 @@
-// app/types.ts 
+import type React from 'react';
 
 export interface NumberRoundSelectorProps {
-    onSelect: (round: number | null) => void; 
-    initialRound: number | null; 
+    value: number | null;
+    onSelect: (round: number | null) => void;
+}
+
+export interface ModalProps {
+    labelledBy: string;
+    onClose: () => void;
+    className: string;
+    children: React.ReactNode;
 }
 
 export interface ConfirmationDialogProps {
-  message: string;
-  secondaryMessage?: string;
-  onConfirm: () => void;
-  onCancel?: () => void;
-  showCancelButton?: boolean;
-  showButtons?: boolean;
-  onBackgroundClick?: () => void; 
+    message: string;
+    secondaryMessage: string;
+    onConfirm: () => void;
+    onCancel: () => void;
 }
 
 export interface PropsResultRound {
@@ -49,23 +53,17 @@ export interface PropsGameStats {
 }
 
 export interface PropsEndGameMessage {
-    message: string | null;
+    message: string;
     isWin: boolean;
     onReset: () => void;
-    onReturnToMenu: () => void; 
+    onReturnToMenu: () => void;
+    onClose: () => void;
 }
-
-export type PropsConfirmationDialog = {
-  message: string;
-  secondaryMessage?: string;
-  onConfirm: () => void;
-  onCancel?: () => void;
-  showCancelButton?: boolean;
-};
 
 export interface PropsButtonGame {
     handleChoice: (choice: Choices) => void;
     disabled: boolean;
+    firstButtonRef: React.Ref<HTMLButtonElement>;
 }
 
 export interface SavedMatch {
