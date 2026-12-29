@@ -1,38 +1,23 @@
 import React from 'react';
 import { FaGithub, FaBriefcase } from 'react-icons/fa';
 
+const linkClassName =
+  'inline-flex min-h-[44px] items-center gap-2 rounded px-3 font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-white';
+
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-6 w-full border-t border-gray-300 bg-gradient-to-t from-orange-300 to-orange-100">
-      <div className="container mx-auto text-center">
-        <div className="flex flex-col items-center">
-          <div className="flex items-center justify-center space-x-6 mb-2">
-            <a
-              href="https://davide-martinico-portfolio.netlify.app/"
-              className="text-gray-700 hover:text-green-800 flex items-center transition duration-300 hover:scale-105 active:scale-95 group"
-            >
-              <FaBriefcase className="mr-2 text-gray-600 group-hover:text-green-800" size={18} /> Portfolio
-            </a>
-            <a
-              href="https://github.com/davide017017"
-              className="text-gray-700 hover:text-green-800 flex items-center transition duration-300 hover:scale-105 active:scale-95 group"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaGithub className="mr-2 text-gray-600 group-hover:text-green-800" size={18} /> GitHub
-            </a>
-          </div>
-          <div className="flex items-center justify-center">
-            <p className="text-gray-700 mr-2">
-              &copy; {currentYear}
-            </p>
-            <span className="text-gray-700">|</span>
-            <p className="text-gray-700 ml-2">Realizzato da davide017017</p>
-          </div>
-        </div>
+    <footer className="flex w-full flex-col items-center bg-ink/75 px-4 py-3 text-center text-white">
+      <div className="flex flex-wrap items-center justify-center gap-x-4">
+        <a href="https://davide-martinico-portfolio.netlify.app/" className={linkClassName}>
+          <FaBriefcase size={18} /> Portfolio
+        </a>
+        <a href="https://github.com/davide017017" className={linkClassName} target="_blank" rel="noopener noreferrer">
+          <FaGithub size={18} /> GitHub
+        </a>
       </div>
+      <p className="text-sm">&copy; {currentYear} | Realizzato da davide017017</p>
     </footer>
   );
 };

@@ -1,47 +1,34 @@
-'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import Footer from './components/Footer';
+import { availableIcons } from './data';
 
-const Menu: React.FC = () => {
-
-    return (
-        <div className="flex min-h-screen flex-col">
-            <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-amber-100 to-orange-100
-                    px-4 py-8 md:px-8 md:py-12">
-                <div className="text-center mb-12 md:mb-16">
-                    <h1 className="text-6xl md:text-7xl font-extrabold text-gray-800 drop-shadow-lg">
-                        Morra Cinese
-                    </h1>
-                    <p className="text-3xl md:text-4xl font-bold text-gray-700 mt-4">
-                        Carta, Pietra, Forbici
-                    </p>
+const Menu: React.FC = () => (
+    <>
+        <main className="page">
+            <h1 className="page-title sm:mt-6">Morra Cinese</h1>
+            <div className="panel">
+                <p className="text-center font-title text-2xl font-bold sm:text-3xl">Carta, Pietra, Forbici</p>
+                <div className="my-5 grid grid-cols-4 gap-2 sm:my-7 sm:gap-4">
+                    {availableIcons.slice(0, 4).map((icon) => (
+                        <div key={icon.id} className="relative aspect-square overflow-hidden rounded border-2 border-ink">
+                            <Image src={icon.src} alt="" fill priority className="object-cover" sizes="(min-width: 820px) 180px, 25vw" />
+                        </div>
+                    ))}
                 </div>
-                <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 w-full md:w-auto">
-                    <Link
-                        href="/gioca"
-                        className="px-10 py-5 bg-amber-500 hover:bg-amber-400 shadow-[0_10px_20px_rgba(0,0,0,0.9)]
-                        text-gray-900 font-bold rounded-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95
-                        hover:shadow-lg flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                    >
+                <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+                    <Link href="/gioca" className="btn btn-primary sm:min-h-[60px] sm:text-xl">
                         Gioca
                     </Link>
-                    <Link
-                        href="/score"
-                        className="px-10 py-5 bg-green-700 hover:bg-green-800 active:bg-green-900 shadow-[0_10px_20px_rgba(0,0,0,0.9)]
-                        text-white font-bold rounded-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95
-                        hover:shadow-lg flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                    >
+                    <Link href="/score" className="btn btn-secondary sm:min-h-[60px] sm:text-xl">
                         Classifica
                     </Link>
                 </div>
-            </main>
-            <div className=" w-full md:w-auto">
-                <Footer />
             </div>
-        </div>
-    );
-};
+        </main>
+        <Footer />
+    </>
+);
 
 export default Menu;
