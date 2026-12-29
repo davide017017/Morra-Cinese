@@ -22,6 +22,7 @@ const NumberRoundSelector: React.FC<NumberRoundSelectorProps> = ({ onSelect, ini
             <div className="grid grid-cols-4 gap-4 mt-4">
                 {buttons.map((round) => (
                     <button
+                        type="button"
                         key={round === null ? 'infinity' : round}
                         onClick={() => handleNumRoundSelect(round)}
                         className={`rounded-full relative 

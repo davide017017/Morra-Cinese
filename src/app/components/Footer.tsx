@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
               &copy; {currentYear}
             </p>
             <span className="text-gray-600">|</span>
-            <p className="text-gray-700 ml-2">Made by davide017017</p>
+            <p className="text-gray-700 ml-2">Realizzato da davide017017</p>
           </div>
         </div>
       </div>

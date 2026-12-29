@@ -18,23 +18,22 @@ export interface ConfirmationDialogProps {
 export interface PropsResultRound {
     playerChoice: Choices | null;
     computerChoice: Choices | null;
-    roundResult: string | null;
+    roundResult: RoundResult | null;
 }
 
 export interface PropsResultGame {
     playerScore: number;
     computerScore: number;
-    vittorie: number;
     pareggi: number;
-    sconfitte: number;
     selectedIcon: IconData;
     userName: string;
     numRound: number | null; 
 }
 
 export interface PropsInputUserName {
-  onNameChange: (name: string, isValid: boolean) => void; 
-  onEnter: () => void;
+    value: string;
+    showError: boolean;
+    onNameChange: (name: string) => void;
 }
 
 export interface PropsIconSelector {
@@ -65,23 +64,18 @@ export type PropsConfirmationDialog = {
 };
 
 export interface PropsButtonGame {
-    handleChoice: (choice: Choices) => void; 
+    handleChoice: (choice: Choices) => void;
+    disabled: boolean;
 }
 
-export interface Punteggio {
-  userName: string;
-  selectedIcon: { src: string; alt: string }; 
-  playerScore: number;
-  computerScore: number;
-  vittorie: number;
-  pareggi: number;
-  sconfitte: number;
-  timestamp: number; 
+export interface SavedMatch {
+    userName: string;
+    iconId: string;
+    playerScore: number;
+    computerScore: number;
+    pareggi: number;
+    timestamp: number;
 }
-
-export interface ScoreboardProps {
-    punteggi: Punteggio[];
-  }
 
 export interface ImageData {
     src: string;
@@ -90,6 +84,7 @@ export interface ImageData {
 }
 
 export type Choices = 'carta' | 'pietra' | 'forbici';
+export type RoundResult = 'Hai vinto!' | 'Hai perso!' | 'Pareggio!';
 
 export interface IconData {
   src: string;

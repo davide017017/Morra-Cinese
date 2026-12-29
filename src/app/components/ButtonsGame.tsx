@@ -4,11 +4,12 @@ import React from 'react';
 import { GiRock, GiPaper, GiScissors } from 'react-icons/gi';
 import { PropsButtonGame, } from '../types/types'; 
 
-const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice }) => {
+const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice, disabled }) => {
     return (
         <div className="flex flex-row md:flex-row gap-4 md:gap-12 mb-6 justify-center">
             <button
                 onClick={() => handleChoice('pietra')}
+                disabled={disabled}
                 className="relative p-4 rounded-full bg-gradient-to-r from-gray-300 to-gray-200 hover:from-gray-400 hover:to-gray-300
                             transition duration-300 ease-in-out transform hover:scale-110 active:scale-95 shadow-md
                             group focus:outline-none"
@@ -18,6 +19,7 @@ const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice }) => {
             </button>
             <button
                 onClick={() => handleChoice('carta')}
+                disabled={disabled}
                 className="relative p-4 rounded-full bg-gradient-to-r from-gray-300 to-gray-200 hover:from-gray-400 hover:to-gray-300
                             transition duration-300 ease-in-out transform hover:scale-110 active:scale-95 shadow-md group focus:outline-none"
             >
@@ -26,6 +28,7 @@ const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice }) => {
             </button>
             <button
                 onClick={() => handleChoice('forbici')}
+                disabled={disabled}
                 className="relative p-4 rounded-full bg-gradient-to-r from-gray-300 to-gray-200 hover:from-gray-400 hover:to-gray-300
                             transition duration-300 ease-in-out transform hover:scale-110 active:scale-95 shadow-md group focus:outline-none"
             >

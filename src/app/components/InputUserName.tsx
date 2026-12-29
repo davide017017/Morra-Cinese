@@ -1,79 +1,51 @@
-// app/components/InputUserName.tsx
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { FaUser } from 'react-icons/fa';
 import { PropsInputUserName } from '../types/types';
+import { MAX_NAME_LENGTH } from '../utils/scores';
 
-const InputUserName: React.FC<PropsInputUserName> = ({ onNameChange, onEnter }) => {
-  const [inputValue, setInputValue] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isValid, setIsValid] = useState(false); 
+const InputUserName: React.FC<PropsInputUserName> = ({ value, showError, onNameChange }) => {
+    const isValid = value.trim().length > 0;
+    const hasError = showError && !isValid;
 
-  useEffect(() => {
-    onNameChange(inputValue, isValid);
-  }, [inputValue, isValid, onNameChange]);
+    const borderClassName = hasError
+        ? 'border-red-600 focus:ring-red-600'
+        : isValid
+        ? 'border-green-700 focus:ring-green-700'
+        : 'border-gray-500 focus:ring-blue-700';
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setInputValue(value);
-
-    const isValidName = value.length >= 3 && value.length <= 20;
-    setIsValid(isValidName);
-
-    if (!isValidName) {
-      setErrorMessage("Il nome deve avere tra 3 e 20 caratteri.");
-    } else {
-      setErrorMessage("");
-    }
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter' && isValid) { 
-      onEnter();
-    }
-  };
-
-  const handleFocus = () => {
-    setIsFocused(true);
-    setErrorMessage("");
-  };
-
-  const handleBlur = () => {
-    setIsFocused(false);
-    if (!isValid) {
-      setErrorMessage("Il nome deve avere tra 3 e 20 caratteri.");
-    }
-  };
-
-  const inputClassName = `text-center border ${
-    errorMessage ? 'border-red-500 focus:ring-2 focus:ring-red-200 focus:shadow-lg focus:shadow-red-500'
-      : (inputValue || isFocused ? 'border-green-500 focus:ring-2 focus:ring-green-200 focus:shadow-lg focus:shadow-green-500' 
-      : 'border-gray-300 focus:ring-2 focus:ring-blue-200 focus:shadow-lg focus:shadow-blue-500')
-  } rounded-lg px-9 py-3 focus:outline-none bg-gradient-to-l from-amber-100 to-white placeholder-gray-500 transition duration-300 shadow-sm w-full`;
-
-  return (
-    <div className="flex flex-col items-center">
-      <h2 className="text-2xl font-bold mb-4 text-center">
-        Benvenuto, avventuriero!<br />
-        Scrivi il tuo nome e scegli il tuo fato!
-      </h2>
-      <div className="relative mb-3 w-full md:w-auto">
-        <input
-          type="text"
-          placeholder="Inserisci il tuo nome"
-          className={inputClassName}
-          onChange={handleChange}
-          onKeyDown={handleKeyDown}
-          value={inputValue}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-        />
-        <FaUser className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
-      </div>
-      {errorMessage && <p className="text-red-500 mt-1">{errorMessage}</p>}
-    </div>
-  );
+    return (
+        <div className="flex flex-col items-center w-full">
+            <h2 className="text-xl md:text-2xl font-bold mb-3 text-center">
+                Benvenuto, avventuriero!<br />
+                Scegli il tuo fato!
+            </h2>
+            <div className="w-full max-w-xs">
+                <label htmlFor="userName" className="block mb-1 text-center font-medium text-gray-800">
+                    Il tuo nome
+                </label>
+                <div className="relative">
+                    <input
+                        id="userName"
+                        type="text"
+                        autoComplete="nickname"
+                        maxLength={MAX_NAME_LENGTH}
+                        placeholder="Inserisci il tuo nome"
+                        className={`text-center border ${borderClassName} rounded-lg px-9 py-3 focus:outline-none focus:ring-2 bg-gradient-to-l from-amber-100 to-white placeholder-gray-600 transition duration-300 shadow-sm w-full`}
+                        value={value}
+                        onChange={(event) => onNameChange(event.target.value)}
+                        aria-invalid={hasError}
+                        aria-describedby={hasError ? 'userName-error' : undefined}
+                    />
+                    <FaUser aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" />
+                </div>
+                {hasError && (
+                    <p id="userName-error" role="alert" className="text-red-700 text-center mt-1">
+                        Inserisci un nome per iniziare.
+                    </p>
+                )}
+            </div>
+        </div>
+    );
 };
 
 export default InputUserName;

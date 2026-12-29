@@ -1,262 +1,218 @@
-// app/gioca/page.tsx
 'use client';
 
-import { availableIcons } from '../data';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { FaHome, FaPlayCircle, FaRedo, FaUser } from 'react-icons/fa';
 import { GiRock, GiPaper, GiScissors } from 'react-icons/gi';
-import { getComputerChoice, playRound } from '../utils/gameLogic';
-import IconSelector from '../components/IconSelector';
-import { Choices } from '../types/types';
-import InputNomeUtente from '../components/InputUserName';
+import { availableIcons } from '../data';
+import { Choices, RoundResult } from '../types/types';
+import { getComputerChoice, isMatchOver, playRound } from '../utils/gameLogic';
+import { saveMatch } from '../utils/scores';
 import ButtonsGame from '../components/ButtonsGame';
-import RisultatoRound from '../components/ResultRound';
-import RisultatoGame from '../components/ResultGame';
-import EndGameMessage from '../components/EndGameMessage';
 import ConfirmationDialog from '../components/ConfirmationDialog';
+import EndGameMessage from '../components/EndGameMessage';
+import IconSelector from '../components/IconSelector';
+import InputUserName from '../components/InputUserName';
 import NumberRoundSelector from '../components/NumberRoundSelector';
+import ResultGame from '../components/ResultGame';
+import ResultRound from '../components/ResultRound';
 
+type ConfirmationType = 'mainMenu' | 'reset' | 'character';
+
+const confirmationMessages: Record<ConfirmationType, string> = {
+    mainMenu: 'Sei sicuro di voler uscire e tornare al menu principale?',
+    reset: 'Sei sicuro di voler ricominciare la partita?',
+    character: 'Sei sicuro di voler tornare alla selezione del personaggio?',
+};
 
 const Gioca: React.FC = () => {
     const router = useRouter();
 
-    const [playerChoice, setPlayerChoice] = useState<Choices | null>(null);
-    const [computerChoice, setComputerChoice] = useState<Choices | null>(null);
-    const [roundResult, setRoundResult] = useState<string | null>(null);
-    const [playerScore, setPlayerScore] = useState(0);
-    const [computerScore, setComputerScore] = useState(0);
     const [inGame, setInGame] = useState(false);
-    const [userName, setUserName] = useState("");
+    const [userName, setUserName] = useState('');
+    const [showNameError, setShowNameError] = useState(false);
     const [selectedIcon, setSelectedIcon] = useState(availableIcons[0]);
-    const [vittorie, setVittorie] = useState(0);
-    const [pareggi, setPareggi] = useState(0);
-    const [sconfitte, setSconfitte] = useState(0);
-    const [isNameValid, setIsNameValid] = useState(false);
-    const [endGameMessage, setEndGameMessage] = useState<string | null>(null);
-    const [isWin, setIsWin] = useState(false);
-    const [showConfirmation, setShowConfirmation] = useState(false);
-    const [showMessage, setShowMessage] = useState(false);
     const [numRound, setNumRound] = useState<number | null>(null);
 
-    const [confirmationType, setConfirmationType] = useState<'mainMenu' | 'reset' | 'character' | null>(null);
+    const [playerChoice, setPlayerChoice] = useState<Choices | null>(null);
+    const [computerChoice, setComputerChoice] = useState<Choices | null>(null);
+    const [roundResult, setRoundResult] = useState<RoundResult | null>(null);
+    const [playerScore, setPlayerScore] = useState(0);
+    const [computerScore, setComputerScore] = useState(0);
+    const [pareggi, setPareggi] = useState(0);
 
-    const showConfirmationDialog = (type: 'mainMenu' | 'reset' | 'character') => {
-        setConfirmationType(type);
-        setShowConfirmation(true);
-    };
-    const handleConfirm = () => {
-        setShowConfirmation(false);
-        switch (confirmationType) {
-            case 'mainMenu':
-                router.push('/');
-                break;
-            case 'reset':
-                restartConfirm();
-                break;
-            case 'character':
-                returnToCharacterSelection();
-                break;
-            default:
-                break;
-        }
-        setConfirmationType(null); 
-    };
+    const [confirmationType, setConfirmationType] = useState<ConfirmationType | null>(null);
 
-    const handleCancel = () => {
-        setShowConfirmation(false);
-        setConfirmationType(null); 
-    };
+    const matchOver = isMatchOver(playerScore, computerScore, numRound);
+    const isUnlimitedMatchStarted = numRound === null && playerScore + computerScore + pareggi > 0;
 
-    useEffect(() => {
-        if (numRound !== null && (playerScore >= numRound || computerScore >= numRound)) {
-            setEndGameMessage(playerScore >= numRound ? "Hai vinto la partita!" : "Hai perso la partita!");
-            setIsWin(playerScore >= numRound);
-            setShowMessage(true);
-            }
-    }, [playerScore, computerScore, numRound]); 
-
-
-    const handleStartGameClick = () => {
-        if (isNameValid ) { 
-            startGame();
-        }
-    };
-
-    const handleNameChange = (name: string, isValid: boolean): void => {
-        setUserName(name);
-        setIsNameValid(isValid);
-    };
-
-    const handleNumRoundSelect = (round: number | null) => {
-        setNumRound(round);
-    };
-
-    const startGame = () => {
-        setInGame(true);
-        setPlayerScore(0);
-        setComputerScore(0);
-        setPlayerChoice(null);
-        setComputerChoice(null);
-        setRoundResult(null);
-        setEndGameMessage(null); 
-        setIsWin(false); 
-    };
-
-    const handleChoice = (choice: Choices) => {
-        setPlayerChoice(choice);
-        const compChoice = getComputerChoice();
-        setComputerChoice(compChoice);
-        const result = playRound(choice, compChoice);
-        setRoundResult(result);
-
-        if (result === 'Hai vinto!') {
-            setPlayerScore((prevScore) => prevScore + 1);
-            setVittorie((prevVittorie) => prevVittorie + 1);
-        } else if (result === 'Hai perso!') {
-            setComputerScore((prevScore) => prevScore + 1);
-            setSconfitte((prevSconfitte) => prevSconfitte + 1);
-        } else if (result === 'Pareggio!') {
-            setPareggi((prevPareggi) => prevPareggi + 1);
-        }
+    const recordMatch = (player: number, computer: number, draws: number) => {
+        saveMatch({
+            userName,
+            iconId: selectedIcon.id,
+            playerScore: player,
+            computerScore: computer,
+            pareggi: draws,
+            timestamp: Date.now(),
+        });
     };
 
     const resetGame = () => {
         setPlayerScore(0);
         setComputerScore(0);
+        setPareggi(0);
         setPlayerChoice(null);
         setComputerChoice(null);
         setRoundResult(null);
-        setVittorie(0);
-        setPareggi(0);
-        setSconfitte(0);
-    };
-    
-    const restartConfirm = () => {
-        resetGame(); 
-        setEndGameMessage(null); 
     };
 
-    const returnToCharacterSelection = () => {
+    const handleStart = (event: React.FormEvent) => {
+        event.preventDefault();
+        const trimmedName = userName.trim();
+        if (!trimmedName) {
+            setShowNameError(true);
+            document.getElementById('userName')?.focus();
+            return;
+        }
+        setUserName(trimmedName);
         resetGame();
-        setIsWin(false);
-        setEndGameMessage(null);
-        setInGame(false);
+        setInGame(true);
     };
 
-    const handleConfirmMainMenu = () => {
-        setShowConfirmation(false); 
-        router.push('/'); 
+    const handleChoice = (choice: Choices) => {
+        if (matchOver) {
+            return;
+        }
+        const nextComputerChoice = getComputerChoice();
+        const result = playRound(choice, nextComputerChoice);
+        const nextPlayerScore = playerScore + (result === 'Hai vinto!' ? 1 : 0);
+        const nextComputerScore = computerScore + (result === 'Hai perso!' ? 1 : 0);
+        const nextPareggi = pareggi + (result === 'Pareggio!' ? 1 : 0);
+
+        setPlayerChoice(choice);
+        setComputerChoice(nextComputerChoice);
+        setRoundResult(result);
+        setPlayerScore(nextPlayerScore);
+        setComputerScore(nextComputerScore);
+        setPareggi(nextPareggi);
+
+        if (isMatchOver(nextPlayerScore, nextComputerScore, numRound)) {
+            recordMatch(nextPlayerScore, nextComputerScore, nextPareggi);
+        }
     };
 
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    const handleConfirm = () => {
+        if (isUnlimitedMatchStarted) {
+            recordMatch(playerScore, computerScore, pareggi);
+        }
+        if (confirmationType === 'mainMenu') {
+            router.push('/');
+        } else {
+            resetGame();
+            setInGame(confirmationType === 'reset');
+        }
+        setConfirmationType(null);
+    };
 
     return (
         <div className="flex flex-col items-center font-sans min-h-screen bg-gradient-to-b from-amber-100 to-orange-100 px-4 py-8 md:px-8 md:py-12">
             <h2 className="text-4xl md:text-5xl font-extrabold mb-8 md:mb-12 text-gray-800 drop-shadow-lg text-center">
                 Morra Cinese
             </h2>
-    
-            {showMessage && endGameMessage && (
+
+            {matchOver && (
                 <EndGameMessage
-                    message={endGameMessage}
-                    isWin={isWin}
-                    onReset={restartConfirm}
-                    onReturnToMenu={handleConfirmMainMenu}
+                    message={playerScore > computerScore ? 'Hai vinto la partita!' : 'Hai perso la partita!'}
+                    isWin={playerScore > computerScore}
+                    onReset={resetGame}
+                    onReturnToMenu={() => router.push('/')}
                 />
             )}
-    
+
             {!inGame ? (
-                <div className="flex flex-col items-center w-full">
-                    <InputNomeUtente onNameChange={handleNameChange} onEnter={handleStartGameClick} />
+                <form onSubmit={handleStart} noValidate className="flex flex-col items-center w-full">
+                    <InputUserName value={userName} showError={showNameError} onNameChange={setUserName} />
                     <IconSelector icons={availableIcons} selectedIcon={selectedIcon} onIconSelect={setSelectedIcon} />
-                    <NumberRoundSelector 
-                        onSelect={handleNumRoundSelect}
-                        initialRound={numRound} 
-                    />
+                    <NumberRoundSelector onSelect={setNumRound} initialRound={numRound} />
                     <button
-                        onClick={handleStartGameClick}
-                        disabled={!isNameValid}
-                        className={`rounded-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold text-xl 
-                                transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 active:shadow-inner active:shadow-black 
-                                active:translate-y-1 shadow-2xl shadow-black hover:shadow-xl hover:shadow-black flex flex-col items-center justify-center 
-                                mt-4 p-2 md:p-8 w-full md:w-auto md:mt-5
-                                ${isNameValid ? '' : 'opacity-50 cursor-not-allowed'}`}
+                        type="submit"
+                        className="rounded-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold text-xl
+                                transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 active:shadow-inner active:shadow-black
+                                active:translate-y-1 shadow-2xl shadow-black hover:shadow-xl hover:shadow-black flex flex-col items-center justify-center
+                                mt-4 p-2 md:p-8 w-full md:w-auto md:mt-5"
                     >
-                        <div className="flex justify-center items-center mb-3 md:mb-4">
+                        <span className="flex justify-center items-center mb-3 md:mb-4">
                             <FaPlayCircle className="text-5xl md:text-7xl" />
-                        </div>
-                        <div className="flex w-full justify-center">
-                            <GiRock className="text-2xl md:text-3xl mr-2 md:mr-3" />
-                            <GiPaper className="text-2xl md:text-3xl mr-2 md:mr-3" />
-                            <GiScissors className="text-2xl md:text-3xl mr-2 md:mr-3" />
-                        </div>
-                        <span className="text-lg md:text-xl">Inizia Partita</span>
+                        </span>
+                        <span className="flex w-full justify-center gap-2 md:gap-3">
+                            <GiRock className="text-2xl md:text-3xl" />
+                            <GiPaper className="text-2xl md:text-3xl" />
+                            <GiScissors className="text-2xl md:text-3xl" />
+                        </span>
+                        <span className="text-lg md:text-xl">Inizia partita</span>
                     </button>
-                    <button
-                        onClick={() => { window.location.href = "/"; }}
-                        className="m-6 bg-gray-400 hover:bg-gray-500 text-gray-800 font-bold py-2 px-4 rounded-md text-sm flex items-center"
+                    <Link
+                        href="/"
+                        className="m-6 bg-gray-400 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md text-sm flex items-center"
                     >
-                    <FaHome className="mr-2" /> Menu Principale
-                    </button>
-                </div>
+                        <FaHome className="mr-2" /> Menu principale
+                    </Link>
+                </form>
             ) : (
-                <div className="bg-white p-2 sm:p-10 rounded-3xl transition duration-500 ease-in-out transform hover:scale-102 active:scale-100 w-full max-w-md">
-                    <ButtonsGame handleChoice={handleChoice} />
-                    {playerChoice && <RisultatoRound playerChoice={playerChoice} computerChoice={computerChoice} roundResult={roundResult} />}
-                    <RisultatoGame
+                <div className="bg-white p-2 sm:p-10 rounded-3xl w-full max-w-md">
+                    <ButtonsGame handleChoice={handleChoice} disabled={matchOver} />
+                    <ResultRound playerChoice={playerChoice} computerChoice={computerChoice} roundResult={roundResult} />
+                    <ResultGame
                         playerScore={playerScore}
                         computerScore={computerScore}
-                        vittorie={vittorie}
                         pareggi={pareggi}
-                        sconfitte={sconfitte}
                         selectedIcon={selectedIcon}
                         userName={userName}
-                        numRound={numRound} 
+                        numRound={numRound}
                     />
-                    <div className="mt-4 flex justify-between items-center  gap-2">
-                        <div className="flex flex-col  gap-2">
+                    <div className="mt-4 flex justify-between items-center gap-2">
+                        <div className="flex flex-col gap-4">
                             <button
-                                onClick={() => showConfirmationDialog('character')}
-                                className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-md text-sm mb-2 flex items-center"
+                                type="button"
+                                onClick={() => setConfirmationType('character')}
+                                className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-md text-sm flex items-center"
                             >
-                                <FaUser className="mr-2" /> Selezione Personaggio
+                                <FaUser className="mr-2" /> Selezione personaggio
                             </button>
                             <button
-                                onClick={() => showConfirmationDialog('mainMenu')}
-                                className="bg-gray-400 hover:bg-gray-500 text-gray-800 font-bold py-2 px-4 rounded-md text-sm flex items-center"
+                                type="button"
+                                onClick={() => setConfirmationType('mainMenu')}
+                                className="bg-gray-400 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md text-sm flex items-center"
                             >
-                                <FaHome className="mr-2" /> Menu Principale
-                            </button>
-                        </div>
-                        <div className="flex flex-col gap-2 ">
-                            <button
-                                onClick={() => showConfirmationDialog('reset')}
-                                className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md text-sm flex items-center"
-                            >
-                                <FaRedo className="mr-2" /> Reset Game
+                                <FaHome className="mr-2" /> Menu principale
                             </button>
                         </div>
-                        {showConfirmation && (
-                            <ConfirmationDialog
-                                message={
-                                    confirmationType === 'mainMenu'
-                                        ? `Sei sicuro di voler uscire e tornare al Menu principale?`
-                                        : confirmationType === 'reset'
-                                        ? `Sei sicuro di voler resettare la partita?`
-                                        : `Sei sicuro di voler tornare alla selezione del personaggio?`
-                                }
-                                secondaryMessage="I progressi di questa partita andranno persi."
-                                onConfirm={handleConfirm}
-                                onCancel={handleCancel}
-                            />
-                        )}
+                        <button
+                            type="button"
+                            onClick={() => setConfirmationType('reset')}
+                            className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md text-sm flex items-center"
+                        >
+                            <FaRedo className="mr-2" /> Ricomincia
+                        </button>
                     </div>
                 </div>
             )}
+
+            {confirmationType && (
+                <ConfirmationDialog
+                    message={confirmationMessages[confirmationType]}
+                    secondaryMessage={
+                        isUnlimitedMatchStarted
+                            ? 'La partita verrà salvata in classifica.'
+                            : 'I progressi di questa partita andranno persi.'
+                    }
+                    onConfirm={handleConfirm}
+                    onCancel={() => setConfirmationType(null)}
+                />
+            )}
         </div>
-    )
+    );
 };
 
 export default Gioca;

@@ -1,6 +1,4 @@
-// app/gameLogic.ts
-
-import { Choices } from '../types/types';
+import { Choices, RoundResult } from '../types/types';
 
 export function getComputerChoice(): Choices {
     const choices: Choices[] = ['carta', 'pietra', 'forbici'];
@@ -8,16 +6,21 @@ export function getComputerChoice(): Choices {
     return choices[randomIndex];
 }
 
-export function playRound(playerSelection: Choices, computerSelection: Choices): string {
+export function playRound(playerSelection: Choices, computerSelection: Choices): RoundResult {
     if (playerSelection === computerSelection) {
-        return "Pareggio!";
-    } else if (
+        return 'Pareggio!';
+    }
+    if (
         (playerSelection === 'carta' && computerSelection === 'pietra') ||
         (playerSelection === 'pietra' && computerSelection === 'forbici') ||
         (playerSelection === 'forbici' && computerSelection === 'carta')
     ) {
-        return "Hai vinto!";
-    } else {
-        return "Hai perso!";
+        return 'Hai vinto!';
     }
+    return 'Hai perso!';
+}
+
+// numRound null indica una partita senza limite, che non finisce mai da sola.
+export function isMatchOver(playerScore: number, computerScore: number, numRound: number | null): boolean {
+    return numRound !== null && (playerScore >= numRound || computerScore >= numRound);
 }

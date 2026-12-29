@@ -9,9 +9,7 @@ import { PropsResultGame } from '../types/types';
 const ResultGame: React.FC<PropsResultGame> = ({
     playerScore,
     computerScore,
-    vittorie,
     pareggi,
-    sconfitte,
     selectedIcon,
     userName,
     numRound, 
@@ -24,7 +22,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
                                 : playerScore === computerScore ? 'bg-gradient-to-t from-gray-500 to-gray-200 '
                                 : 'bg-gray-100'}`}>
                 <h2 className="text-lg font-semibold text-gray-800">
-                    Game to WIN: {numRound === null ? "∞" : numRound}
+                    {numRound === null ? 'Partita senza limite' : `Vince chi arriva a ${numRound}`}
                 </h2>
                 <div className="flex items-center">
                     <div className="flex items-center">
@@ -50,7 +48,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
                             </p>
                             <div className="ml-2 flex flex-col items-center">
                                 <div className='overflow-hidden flex items-center mb-2 rounded-2xl border-2 border-gray-800 shadow-md'>
-                                    <Image src={CPU_icon} alt="CPU Icon" width={100} height={100} />
+                                    <Image src={CPU_icon} alt="Computer" width={100} height={100} />
                                 </div>
                                 <div className={`font-bold p-1 text-sm transition-transform duration-300 ease-in-out transform
                                     ${computerScore > playerScore ? 'text-red-500 scale-125 text-4xl underline p-2' : 'text-black'}`}>
@@ -63,7 +61,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
                     </div>
                 </div>
             </div>
-            <GameStats vittorie={vittorie} pareggi={pareggi} sconfitte={sconfitte} /> 
+            <GameStats vittorie={playerScore} pareggi={pareggi} sconfitte={computerScore} /> 
         </>
     );
 };
