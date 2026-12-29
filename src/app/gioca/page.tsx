@@ -3,8 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { FaHome, FaPlayCircle, FaRedo, FaUser } from 'react-icons/fa';
-import { GiRock, GiPaper, GiScissors } from 'react-icons/gi';
+import { FaHome, FaRedo, FaUser } from 'react-icons/fa';
 import { availableIcons } from '../data';
 import { Choices, RoundResult } from '../types/types';
 import { getComputerChoice, isMatchOver, playRound } from '../utils/gameLogic';
@@ -140,10 +139,8 @@ const Gioca: React.FC = () => {
     };
 
     return (
-        <main className="flex flex-col items-center min-h-screen bg-gradient-to-b from-amber-100 to-orange-100 px-4 py-5 md:px-8 md:py-6">
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 md:mb-6 text-gray-800 drop-shadow-lg text-center">
-                Morra Cinese
-            </h1>
+        <main className="page">
+            <h1 className={`page-title ${inGame ? 'mb-3 text-4xl sm:mb-5 sm:text-5xl' : ''}`}>Morra Cinese</h1>
 
             {isEndMessageOpen && (
                 <EndGameMessage
@@ -156,41 +153,21 @@ const Gioca: React.FC = () => {
             )}
 
             {!inGame ? (
-                <form onSubmit={handleStart} noValidate className="flex flex-col items-center w-full">
+                <form onSubmit={handleStart} noValidate className="panel flex flex-col items-center gap-5 sm:gap-6">
                     <InputUserName value={userName} showError={showNameError} onNameChange={setUserName} />
                     <IconSelector icons={availableIcons} selectedIcon={selectedIcon} onIconSelect={setSelectedIcon} />
                     <NumberRoundSelector value={numRound} onSelect={setNumRound} />
-                    <button
-                        type="submit"
-                        className="rounded-full bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold text-xl
-                                transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 active:shadow-inner active:shadow-black
-                                active:translate-y-1 shadow-2xl shadow-black hover:shadow-xl hover:shadow-black flex flex-col items-center justify-center
-                                mt-6 p-2 md:px-8 md:py-3 w-full max-w-xs md:w-auto
-                                focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                    >
-                        <span className="flex justify-center items-center mb-1">
-                            <FaPlayCircle className="text-4xl md:text-5xl" />
-                        </span>
-                        <span className="flex w-full justify-center gap-2 md:gap-3">
-                            <GiRock className="text-2xl md:text-3xl" />
-                            <GiPaper className="text-2xl md:text-3xl" />
-                            <GiScissors className="text-2xl md:text-3xl" />
-                        </span>
-                        <span className="text-lg md:text-xl">Inizia partita</span>
-                    </button>
-                    <Link
-                        href="/"
-                        className="m-5 bg-gray-400 hover:bg-gray-300 text-gray-800 font-bold py-2 px-3 rounded-md text-sm whitespace-nowrap flex items-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                    >
-                        <FaHome className="mr-2" /> Menu principale
-                    </Link>
+                    <div className="flex w-full max-w-sm flex-col gap-3">
+                        <button type="submit" className="btn btn-primary min-h-[60px] text-xl">
+                            Inizia partita
+                        </button>
+                        <Link href="/" className="btn btn-secondary">
+                            <FaHome /> Menu
+                        </Link>
+                    </div>
                 </form>
             ) : (
-                <div className="bg-white p-2 sm:p-10 rounded-3xl w-full max-w-md">
-                    <ButtonsGame handleChoice={handleChoice} disabled={matchOver} firstButtonRef={firstMoveRef} />
-                    <div aria-live="polite">
-                        <ResultRound playerChoice={playerChoice} computerChoice={computerChoice} roundResult={roundResult} />
-                    </div>
+                <div className="panel flex flex-col gap-3 sm:gap-5">
                     <ResultGame
                         playerScore={playerScore}
                         computerScore={computerScore}
@@ -199,30 +176,24 @@ const Gioca: React.FC = () => {
                         userName={userName}
                         numRound={numRound}
                     />
-                    <div className="mt-4 flex justify-between items-center gap-2">
-                        <div className="flex flex-col gap-4">
-                            <button
-                                type="button"
-                                onClick={() => setConfirmationType('character')}
-                                className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-3 rounded-md text-sm whitespace-nowrap flex items-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                            >
-                                <FaUser className="mr-2" /> Selezione personaggio
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setConfirmationType('mainMenu')}
-                                className="bg-gray-400 hover:bg-gray-300 text-gray-800 font-bold py-2 px-3 rounded-md text-sm whitespace-nowrap flex items-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                            >
-                                <FaHome className="mr-2" /> Menu principale
-                            </button>
-                        </div>
+                    <div aria-live="polite">
+                        <ResultRound playerChoice={playerChoice} computerChoice={computerChoice} roundResult={roundResult} />
+                    </div>
+                    <ButtonsGame handleChoice={handleChoice} disabled={matchOver} firstButtonRef={firstMoveRef} />
+                    <div className="flex flex-wrap justify-center gap-2">
+                        <button type="button" onClick={() => setConfirmationType('character')} className="btn btn-quiet">
+                            <FaUser /> Personaggio
+                        </button>
+                        <button type="button" onClick={() => setConfirmationType('mainMenu')} className="btn btn-quiet">
+                            <FaHome /> Menu
+                        </button>
                         <button
                             type="button"
                             ref={restartRef}
                             onClick={() => (matchOver ? startMatch() : setConfirmationType('reset'))}
-                            className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md text-sm flex items-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                            className="btn btn-quiet"
                         >
-                            <FaRedo className="mr-2" /> Ricomincia
+                            <FaRedo /> Ricomincia
                         </button>
                     </div>
                 </div>

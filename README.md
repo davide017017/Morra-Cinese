@@ -11,7 +11,7 @@ Gioco di carta, pietra e forbici contro il computer, da usare nel browser su tel
 - Scelta del nome e di uno tra otto personaggi.
 - Partite a 3, 5 o 10 vittorie, oppure senza limite.
 - La mossa del computer è casuale.
-- Percentuali di vittorie, pareggi e sconfitte durante la partita.
+- Punteggio, pareggi e mosse giocate sempre visibili durante la partita.
 - Classifica con le ultime 10 partite, salvata solo nel browser.
 - Utilizzabile interamente da tastiera.
 

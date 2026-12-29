@@ -9,7 +9,7 @@ const moves: { choice: Choices; label: string; Icon: typeof GiRock }[] = [
 ];
 
 const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice, disabled, firstButtonRef }) => (
-    <div className="flex gap-4 md:gap-12 mb-6 justify-center">
+    <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {moves.map(({ choice, label, Icon }, index) => (
             <button
                 key={choice}
@@ -19,12 +19,10 @@ const ButtonsGame: React.FC<PropsButtonGame> = ({ handleChoice, disabled, firstB
                 title={label}
                 onClick={() => handleChoice(choice)}
                 disabled={disabled}
-                className="p-4 rounded-full bg-gradient-to-r from-gray-300 to-gray-200 enabled:hover:from-gray-400 enabled:hover:to-gray-300
-                            transition duration-300 ease-in-out enabled:hover:scale-110 enabled:active:scale-95 shadow-md
-                            disabled:opacity-50 disabled:cursor-not-allowed
-                            focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                className="btn btn-primary min-h-[80px] flex-col gap-1 px-1 sm:min-h-[96px] sm:flex-row sm:gap-3 sm:text-xl"
             >
-                <Icon className="text-4xl md:text-6xl text-gray-700" />
+                <Icon className="text-4xl sm:text-5xl" />
+                {label}
             </button>
         ))}
     </div>

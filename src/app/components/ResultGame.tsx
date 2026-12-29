@@ -1,8 +1,10 @@
 import React from 'react';
 import Image from 'next/image';
 import computerIcon from '../userIcon/computer.webp';
-import GameStats from './GameStats';
 import { PropsResultGame } from '../types/types';
+
+const portraitClassName = 'relative aspect-square w-full max-w-[150px] overflow-hidden rounded border-2 border-ink';
+const portraitSizes = '(min-width: 640px) 150px, 30vw';
 
 const ResultGame: React.FC<PropsResultGame> = ({
     playerScore,
@@ -11,57 +13,32 @@ const ResultGame: React.FC<PropsResultGame> = ({
     selectedIcon,
     userName,
     numRound,
-}) => {
-    return (
-        <>
-            <div className={`flex flex-col items-center mb-1 p-2 bg-gray-200 rounded-lg shadow-md
-                            ${playerScore > computerScore ? 'bg-gradient-to-r from-green-300 to-green-50'
-                                : playerScore < computerScore ? 'bg-gradient-to-l from-red-300 to-red-50'
-                                : playerScore === computerScore ? 'bg-gradient-to-t from-gray-300 to-gray-100'
-                                : 'bg-gray-100'}`}>
-                <h2 className="text-lg font-semibold text-gray-800">
-                    {numRound === null ? 'Partita senza limite' : `Vince chi arriva a ${numRound}`}
-                </h2>
-                <div className="flex items-center">
-                    <div className="flex items-center">
-                        <div className="flex items-center mr-2">
-                            <div className='p-2 flex flex-col items-center'>
-                                <div className='overflow-hidden flex items-center mb-2 rounded-2xl border-2 border-gray-800 shadow-md'>
-                                    <Image src={selectedIcon.src} alt={selectedIcon.alt} width={100} height={100} />
-                                </div>
-                                <div className={`capitalize max-w-[100px] break-words font-bold p-1 text-sm transition-transform duration-300 ease-in-out transform
-                                                ${playerScore > computerScore ? 'text-green-900 scale-125 text-4xl underline' : 'text-black'}`}>
-                                    {userName}
-                                </div>
-                            </div>
-
-                            <p className={`font-bold text-lg p-1 mr-2 transition-transform duration-300 ease-in-out transform
-                                        ${playerScore > computerScore ? 'text-green-900 scale-125 text-4xl underline p-2' : 'text-gray-900'}`}>
-                                {playerScore}
-                            </p>
-                            <span className="text-4xl font-bold text-gray-700">:</span>
-                            <p className={`font-bold text-lg ml-2 p-1 transition-transform duration-300 ease-in-out transform
-                                ${computerScore > playerScore ? 'text-red-900 scale-125 text-4xl underline p-2' : 'text-gray-900'}`}>
-                                {computerScore}
-                            </p>
-                            <div className="ml-2 flex flex-col items-center">
-                                <div className='overflow-hidden flex items-center mb-2 rounded-2xl border-2 border-gray-800 shadow-md'>
-                                    <Image src={computerIcon} alt="Computer" width={100} height={100} />
-                                </div>
-                                <div className={`font-bold p-1 text-sm transition-transform duration-300 ease-in-out transform
-                                    ${computerScore > playerScore ? 'text-red-900 scale-125 text-4xl underline p-2' : 'text-black'}`}>
-                                        <p>
-                                            Computer
-                                        </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+}) => (
+    <div className="text-center">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3 sm:gap-6">
+            <div className="flex flex-col items-center">
+                <div className={portraitClassName}>
+                    <Image src={selectedIcon.src} alt={selectedIcon.alt} fill className="object-cover" sizes={portraitSizes} />
                 </div>
+                <p className="mt-1 w-full break-words font-bold capitalize sm:text-lg">{userName}</p>
             </div>
-            <GameStats vittorie={playerScore} pareggi={pareggi} sconfitte={computerScore} />
-        </>
-    );
-};
+            <div className="flex items-center gap-2 self-center font-title text-5xl font-black sm:gap-4 sm:text-7xl">
+                <p className={playerScore > computerScore ? 'text-green-900' : undefined}>{playerScore}</p>
+                <span>:</span>
+                <p className={computerScore > playerScore ? 'text-crimson' : undefined}>{computerScore}</p>
+            </div>
+            <div className="flex flex-col items-center">
+                <div className={portraitClassName}>
+                    <Image src={computerIcon} alt="Computer" fill className="object-cover" sizes={portraitSizes} />
+                </div>
+                <p className="mt-1 w-full break-words font-bold sm:text-lg">Computer</p>
+            </div>
+        </div>
+        <h2 className="mt-2 text-lg font-bold">
+            {numRound === null ? 'Partita libera' : `Vince chi arriva a ${numRound}`}
+        </h2>
+        <p>Pareggi: {pareggi}</p>
+    </div>
+);
 
 export default ResultGame;

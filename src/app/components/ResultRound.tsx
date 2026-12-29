@@ -2,45 +2,46 @@ import React from 'react';
 import { GiRock, GiPaper, GiScissors } from 'react-icons/gi';
 import { PropsResultRound } from '../types/types';
 
-const choiceToIcon = {
-    carta: <GiPaper className="text-5xl text-gray-700 mb-2" />,
-    pietra: <GiRock className="text-5xl text-gray-700 mb-2" />,
-    forbici: <GiScissors className="text-5xl text-gray-700 mb-2" />,
+const choiceToIcon = { carta: GiPaper, pietra: GiRock, forbici: GiScissors };
+
+const resultClassName = {
+    'Hai vinto!': 'bg-green-100 text-green-900',
+    'Hai perso!': 'bg-red-100 text-red-900',
+    'Pareggio!': 'bg-cream text-ink',
 };
+
+// L'altezza minima è la stessa prima e dopo la prima mossa, così i pulsanti sotto non si spostano.
+const boxClassName =
+    'flex min-h-[172px] flex-col items-center justify-center rounded border-2 border-ink p-2 text-center sm:min-h-[212px]';
 
 const ResultRound: React.FC<PropsResultRound> = ({ playerChoice, computerChoice, roundResult }) => {
     if (!playerChoice || !computerChoice || !roundResult) {
-        return null;
+        return (
+            <div aria-hidden="true" className={`${boxClassName} bg-cream text-lg font-semibold`}>
+                Scegli la tua mossa
+            </div>
+        );
     }
 
+    const PlayerIcon = choiceToIcon[playerChoice];
+    const ComputerIcon = choiceToIcon[computerChoice];
+
     return (
-        <div className={`p-2 md:p-5 rounded-xl mb-2 lg:mb-5 shadow-inner flex flex-col items-center w-full text-sm md:text-base
-                        ${roundResult === 'Hai vinto!' ? 'bg-gradient-to-r from-green-300 to-green-50'
-                            : roundResult === 'Hai perso!' ? 'bg-gradient-to-l from-red-300 to-red-50'
-                            : roundResult === 'Pareggio!' ? 'bg-gradient-to-t from-gray-300 to-gray-100'
-                            : 'bg-gray-100'}`}>
-            <div className='flex flex-row text-base md:text-2xl text-center md:my-1 gap-2'>
-                <h2 className="font-semibold text-gray-800 md:mb-3">Round:</h2>
-                <div className={`font-bold text-center   w-full ${
-                    roundResult === 'Hai vinto!' ? 'text-green-900'
-                    : roundResult === 'Hai perso!' ? 'text-red-900'
-                    : 'text-blue-900'}`}>
-                    {roundResult}
+        <div className={`${boxClassName} ${resultClassName[roundResult]}`}>
+            <div className="grid w-full max-w-md grid-cols-2 gap-3 text-sm text-ink sm:text-base">
+                <div className="flex flex-col items-center">
+                    <PlayerIcon className="text-7xl sm:text-8xl" />
+                    <p>La tua scelta: {playerChoice}</p>
+                </div>
+                <div className="flex flex-col items-center">
+                    <ComputerIcon className="-scale-x-100 text-7xl sm:text-8xl" />
+                    <p>Computer: {computerChoice}</p>
                 </div>
             </div>
-
-            <div className="flex flex-row items-center justify-center w-full">
-                <div className="flex flex-col items-center mb-4 md:mb-0 text-center">
-                    {choiceToIcon[playerChoice]}
-                    <div className="text-sm md:text-base">La tua scelta: {playerChoice}</div>
-                </div>
-                <span className="text-2xl md:text-3xl font-bold mx-3 md:mx-6">VS</span>
-                <div className="flex flex-col items-center text-center">
-                    {choiceToIcon[computerChoice]}
-                    <div className="text-sm md:text-base">Computer: {computerChoice}</div>
-                </div>
-            </div>
-
+            <h2 className="mt-1 font-title text-2xl font-black sm:text-4xl">
+                <span className="sr-only">Round: </span>
+                {roundResult}
+            </h2>
         </div>
     );
 };

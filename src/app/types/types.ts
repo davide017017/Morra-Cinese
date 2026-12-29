@@ -8,7 +8,6 @@ export interface NumberRoundSelectorProps {
 export interface ModalProps {
     labelledBy: string;
     onClose: () => void;
-    className: string;
     children: React.ReactNode;
 }
 
@@ -44,12 +43,6 @@ export interface PropsIconSelector {
     icons: IconData[];
     selectedIcon: IconData;
     onIconSelect: (icon: IconData) => void;
-}
-
-export interface PropsGameStats {
-    vittorie: number;
-    pareggi: number;
-    sconfitte: number;
 }
 
 export interface PropsEndGameMessage {
