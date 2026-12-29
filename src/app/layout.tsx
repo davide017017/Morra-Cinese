@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist } from 'next/font/google';
+import Background from './components/Background';
 import './globals.css';
 
 const geistSans = Geist({
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#fef3c7',
+  themeColor: '#7d1f35',
 };
 
 export default function RootLayout({
@@ -54,7 +55,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it">
-      <body className={`${geistSans.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${geistSans.variable} flex min-h-screen flex-col font-sans antialiased`}>
+        <Background />
+        {children}
+      </body>
     </html>
   );
 }

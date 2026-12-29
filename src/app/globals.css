@@ -2,9 +2,112 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Lo sfondo sta su html: su body coprirebbe .scene, che ha z-index negativo. */
+html {
+  background: #7d1f35;
+}
+
 body {
-  color: #000000;
-  background: #fef3c7;
+  @apply text-ink;
+}
+
+@layer components {
+  .page {
+    @apply flex w-full flex-1 flex-col items-center px-3 py-5 sm:px-6 sm:py-8;
+  }
+
+  .page-title {
+    @apply mb-5 text-center font-title text-5xl font-black text-white sm:mb-7 sm:text-7xl;
+    text-shadow: 0 2px 0 #2b1118, 0 0 14px rgb(43 17 24 / 0.6);
+  }
+
+  .panel {
+    @apply w-full max-w-[820px] rounded border-[3px] border-ink bg-paper p-3 text-ink sm:border-4 sm:p-8;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700;
+  }
+
+  .btn {
+    @apply focus-ring inline-flex min-h-[48px] items-center justify-center gap-2 rounded border-2 border-ink px-6 py-2
+      text-center text-lg font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-crimson text-white;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #8f1823;
+  }
+
+  .btn-secondary {
+    @apply bg-cream text-ink;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #ffdc9c;
+  }
+
+  .btn-selected {
+    @apply bg-gold text-ink;
+  }
+
+  .btn-quiet {
+    @apply min-h-[44px] border-ink/50 bg-transparent px-3 text-sm font-semibold;
+  }
+
+  .btn-quiet:hover {
+    @apply bg-cream;
+  }
+}
+
+.scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #7d1f35, #d9583f 60%, #f2a65a);
+}
+
+.sun {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: clamp(300px, 60vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd9a0;
+  opacity: 0.35;
+  transform: translateX(-50%);
+}
+
+/* Senza animazione i petali restano sparsi alla quota --rest. */
+.petal {
+  position: absolute;
+  top: 0;
+  background: #ffd3dc;
+  border-radius: 90% 10% 90% 30%;
+  transform: translate3d(0, var(--rest), 0) rotate(40deg);
+  animation: petal-fall linear infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift), 50vh, 0) rotate(200deg);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(360deg);
+  }
 }
 
 @keyframes pulse {
@@ -37,6 +140,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .petal,
   .animate-pulse,
   .animate-rotate {
     animation: none;
