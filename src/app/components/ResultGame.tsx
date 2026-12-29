@@ -1,9 +1,7 @@
-// app/components/ResultGame.tsx
-
 import React from 'react';
 import Image from 'next/image';
-import CPU_icon from '../userIcon/CPU_icon/CPU_icon.png'
-import GameStats from './GameStats'; 
+import computerIcon from '../userIcon/computer.webp';
+import GameStats from './GameStats';
 import { PropsResultGame } from '../types/types';
 
 const ResultGame: React.FC<PropsResultGame> = ({
@@ -12,7 +10,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
     pareggi,
     selectedIcon,
     userName,
-    numRound, 
+    numRound,
 }) => {
     return (
         <>
@@ -48,7 +46,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
                             </p>
                             <div className="ml-2 flex flex-col items-center">
                                 <div className='overflow-hidden flex items-center mb-2 rounded-2xl border-2 border-gray-800 shadow-md'>
-                                    <Image src={CPU_icon} alt="Computer" width={100} height={100} />
+                                    <Image src={computerIcon} alt="Computer" width={100} height={100} />
                                 </div>
                                 <div className={`font-bold p-1 text-sm transition-transform duration-300 ease-in-out transform
                                     ${computerScore > playerScore ? 'text-red-900 scale-125 text-4xl underline p-2' : 'text-black'}`}>
@@ -61,7 +59,7 @@ const ResultGame: React.FC<PropsResultGame> = ({
                     </div>
                 </div>
             </div>
-            <GameStats vittorie={playerScore} pareggi={pareggi} sconfitte={computerScore} /> 
+            <GameStats vittorie={playerScore} pareggi={pareggi} sconfitte={computerScore} />
         </>
     );
 };

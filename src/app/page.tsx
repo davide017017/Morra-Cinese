@@ -7,14 +7,14 @@ import Footer from './components/Footer';
 const Menu: React.FC = () => {
 
     return (
-        <div className="flex min-h-screen flex-col"> 
-            <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-amber-100 to-orange-100 
+        <div className="flex min-h-screen flex-col">
+            <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-amber-100 to-orange-100
                     px-4 py-8 md:px-8 md:py-12">
-                <div className="text-center mb-12 md:mb-16"> 
+                <div className="text-center mb-12 md:mb-16">
                     <h1 className="text-6xl md:text-7xl font-extrabold text-gray-800 drop-shadow-lg">
                         Morra Cinese
                     </h1>
-                    <p className="text-3xl md:text-4xl font-bold text-gray-700 mt-4"> 
+                    <p className="text-3xl md:text-4xl font-bold text-gray-700 mt-4">
                         Carta, Pietra, Forbici
                     </p>
                 </div>
@@ -23,7 +23,7 @@ const Menu: React.FC = () => {
                         href="/gioca"
                         className="px-10 py-5 bg-amber-500 hover:bg-amber-400 shadow-[0_10px_20px_rgba(0,0,0,0.9)]
                         text-gray-900 font-bold rounded-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95
-                        hover:shadow-lg flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700" 
+                        hover:shadow-lg flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                     >
                         Gioca
                     </Link>

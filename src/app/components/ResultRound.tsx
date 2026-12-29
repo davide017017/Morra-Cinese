@@ -1,8 +1,6 @@
-// app/components/ResultRound.tsx
-
 import React from 'react';
 import { GiRock, GiPaper, GiScissors } from 'react-icons/gi';
-import { PropsResultRound } from '../types/types'; 
+import { PropsResultRound } from '../types/types';
 
 const choiceToIcon = {
     carta: <GiPaper className="text-5xl text-gray-700 mb-2" />,
@@ -12,7 +10,7 @@ const choiceToIcon = {
 
 const ResultRound: React.FC<PropsResultRound> = ({ playerChoice, computerChoice, roundResult }) => {
     if (!playerChoice || !computerChoice || !roundResult) {
-        return null; 
+        return null;
     }
 
     return (
@@ -33,16 +31,16 @@ const ResultRound: React.FC<PropsResultRound> = ({ playerChoice, computerChoice,
 
             <div className="flex flex-row items-center justify-center w-full">
                 <div className="flex flex-col items-center mb-4 md:mb-0 text-center">
-                    {choiceToIcon[playerChoice]} 
+                    {choiceToIcon[playerChoice]}
                     <div className="text-sm md:text-base">La tua scelta: {playerChoice}</div>
                 </div>
                 <span className="text-2xl md:text-3xl font-bold mx-3 md:mx-6">VS</span>
                 <div className="flex flex-col items-center text-center">
-                    {choiceToIcon[computerChoice]} 
+                    {choiceToIcon[computerChoice]}
                     <div className="text-sm md:text-base">Computer: {computerChoice}</div>
                 </div>
             </div>
-            
+
         </div>
     );
 };

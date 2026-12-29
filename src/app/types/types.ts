@@ -31,7 +31,7 @@ export interface PropsResultGame {
     pareggi: number;
     selectedIcon: IconData;
     userName: string;
-    numRound: number | null; 
+    numRound: number | null;
 }
 
 export interface PropsInputUserName {
@@ -41,9 +41,9 @@ export interface PropsInputUserName {
 }
 
 export interface PropsIconSelector {
-  icons: IconData[];
-  selectedIcon: IconData;
-  onIconSelect: (icon: IconData) => void;
+    icons: IconData[];
+    selectedIcon: IconData;
+    onIconSelect: (icon: IconData) => void;
 }
 
 export interface PropsGameStats {
@@ -75,17 +75,11 @@ export interface SavedMatch {
     timestamp: number;
 }
 
-export interface ImageData {
-    src: string;
-    alt: string;
-    id: string; 
-}
-
 export type Choices = 'carta' | 'pietra' | 'forbici';
 export type RoundResult = 'Hai vinto!' | 'Hai perso!' | 'Pareggio!';
 
 export interface IconData {
-  src: string;
-  alt: string;
-  id: string;
+    src: string;
+    alt: string;
+    id: string;
 }
